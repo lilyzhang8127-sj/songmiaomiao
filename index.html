@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>北喵所 Cat Exchange</title>
+  <style>
+    :root{
+      --bg:#08090d;--panel:#11131b;--panel2:#171a24;--text:#f7efe2;--muted:#a9a29a;--red:#d83b36;--gold:#f5bd4f;--green:#48d18a;--line:rgba(255,255,255,.08);--shadow:0 22px 80px rgba(0,0,0,.4)
+    }
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at top left,rgba(216,59,54,.22),transparent 34%),radial-gradient(circle at 80% 10%,rgba(245,189,79,.15),transparent 35%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:hidden}
+    .paws{position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:radial-gradient(circle at 15px 15px,#fff 2px,transparent 3px),radial-gradient(circle at 24px 8px,#fff 1.8px,transparent 3px),radial-gradient(circle at 6px 8px,#fff 1.8px,transparent 3px);background-size:120px 120px;animation:drift 24s linear infinite}@keyframes drift{to{transform:translateY(120px)}}
+    header{position:sticky;top:0;z-index:5;backdrop-filter:blur(18px);background:rgba(8,9,13,.78);border-bottom:1px solid var(--line)}
+    .nav{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:16px 22px}.brand{display:flex;gap:12px;align-items:center}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--red),var(--gold));display:grid;place-items:center;font-size:24px;box-shadow:0 0 35px rgba(216,59,54,.35)}.brand h1{font-size:20px;margin:0;letter-spacing:.5px}.brand span{font-size:12px;color:var(--muted)}.nav a{color:var(--muted);text-decoration:none;margin-left:20px;font-size:14px}.nav a:hover{color:var(--gold)}
+    main{max-width:1180px;margin:0 auto;padding:34px 22px 70px}.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;align-items:stretch}.card{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.018));border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}.hero-main{padding:34px;position:relative}.badge{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(245,189,79,.35);color:var(--gold);border-radius:999px;padding:8px 12px;font-size:13px;background:rgba(245,189,79,.08)}h2{font-size:54px;line-height:1.02;margin:22px 0 14px;letter-spacing:-2px}.hero p{color:var(--muted);font-size:17px;line-height:1.7;margin:0 0 24px}.buttons{display:flex;gap:12px;flex-wrap:wrap}.btn{border:0;border-radius:14px;padding:13px 18px;color:#160b0b;background:var(--gold);font-weight:700;cursor:pointer}.btn.secondary{background:rgba(255,255,255,.08);color:var(--text);border:1px solid var(--line)}.cat-ceo{padding:24px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(140deg,rgba(216,59,54,.16),rgba(245,189,79,.07))}.cat-face{font-size:102px;text-align:center;filter:drop-shadow(0 18px 25px rgba(0,0,0,.35));animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px) rotate(-2deg)}}.ceo-title{font-size:13px;color:var(--muted)}.ceo-name{font-size:30px;font-weight:800;margin-top:8px}.ticker{margin:22px 0;border:1px solid var(--line);border-radius:18px;background:#0b0d12;overflow:hidden;white-space:nowrap}.ticker-track{display:inline-block;padding:13px 0;animation:ticker 28s linear infinite}.ticker span{margin:0 26px;color:var(--muted)}.ticker b{color:var(--gold)}@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:22px 0}.market{padding:20px}.market .label{color:var(--muted);font-size:13px}.value{font-size:31px;font-weight:800;margin:12px 0}.change.up{color:var(--green)}.change.down{color:#ff7772}.chart{height:54px;margin-top:14px;background:linear-gradient(135deg,transparent 0 20%,rgba(245,189,79,.35) 21% 23%,transparent 24% 40%,rgba(216,59,54,.55) 41% 43%,transparent 44% 65%,rgba(72,209,138,.45) 66% 68%,transparent 69%);border-bottom:1px solid rgba(255,255,255,.12)}
+    section{margin-top:34px}.section-title{display:flex;justify-content:space-between;align-items:end;margin-bottom:16px}.section-title h3{font-size:25px;margin:0}.section-title span{color:var(--muted);font-size:13px}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}.notice{padding:20px;border-bottom:1px solid var(--line)}.notice:last-child{border-bottom:0}.tag{display:inline-block;background:rgba(216,59,54,.16);color:#ffaaa6;border:1px solid rgba(216,59,54,.28);padding:4px 8px;border-radius:999px;font-size:12px}.notice h4{margin:12px 0 8px;font-size:18px}.notice p{margin:0;color:var(--muted);line-height:1.6}.companies{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.company{padding:20px}.symbol{color:var(--gold);font-weight:900}.company h4{font-size:20px;margin:10px 0}.metric{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:10px;margin-top:12px;color:var(--muted)}
+    .ipo{padding:24px}.criteria{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:15px}.pill{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;color:var(--muted)}.stamp{display:inline-block;margin-top:18px;border:3px solid var(--red);color:#ff7772;border-radius:10px;padding:10px 16px;font-weight:900;transform:rotate(-5deg);font-size:24px}
+    footer{padding:28px;text-align:center;color:var(--muted);border-top:1px solid var(--line);background:rgba(0,0,0,.18)}
+    @media(max-width:900px){.hero,.two-col{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.companies{grid-template-columns:1fr}.criteria{grid-template-columns:repeat(2,1fr)}h2{font-size:40px}.nav-links{display:none}}@media(max-width:520px){.grid{grid-template-columns:1fr}h2{font-size:34px}.hero-main{padding:24px}}
+  </style>
+</head>
+<body>
+  <div class="paws"></div>
+  <header><div class="nav"><div class="brand"><div class="logo">🐾</div><div><h1>北喵所 Cat Exchange</h1><span>全国小鱼干与猫条资本市场核心基础设施</span></div></div><nav class="nav-links"><a href="#market">行情</a><a href="#notice">公告</a><a href="#listed">上市猫企</a><a href="#ipo">IPO审核</a></nav></div></header>
+  <main>
+    <div class="hero">
+      <div class="card hero-main"><div class="badge">🔴 交易中 · 喵元市场连续竞价</div><h2>让每一根猫条<br/>都流动起来。</h2><p>北喵所致力于建设规范、透明、有温度的猫咪资本市场，服务优质猫企上市融资，保护铲屎官投资者合法权益。</p><div class="buttons"><button class="btn" onclick="randomNews()">生成今日公告</button><button class="btn secondary" onclick="toggleMood()">切换市场情绪</button></div></div>
+      <div class="card cat-ceo"><div><div class="ceo-title">本所首席执行喵 / CEO</div><div class="ceo-name">张小咪 女士</div></div><div class="cat-face" id="catFace">😼</div><p>任内推动猫条 ETF 注册制改革，严厉打击“提前听见开罐头声”等内幕交易行为。</p></div>
+    </div>
+    <div class="ticker"><div class="ticker-track"><span><b>公告</b> 关于凌晨跑酷事项异常波动的风险提示</span><span><b>快讯</b> 猫薄荷期货午后拉升 9.8%</span><span><b>监管</b> 严查沙发抓挠信息披露不充分</span><span><b>债券</b> 三年期冻干债中签率创新低</span><span><b>公告</b> 关于凌晨跑酷事项异常波动的风险提示</span><span><b>快讯</b> 猫薄荷期货午后拉升 9.8%</span></div></div>
+    <section id="market"><div class="grid">
+      <div class="card market"><div class="label">小鱼干指数</div><div class="value">3,520.66</div><div class="change up">▲ 2.34%</div><div class="chart"></div></div>
+      <div class="card market"><div class="label">猫条ETF</div><div class="value">8.88</div><div class="change up">▲ 6.66%</div><div class="chart"></div></div>
+      <div class="card market"><div class="label">猫薄荷期货</div><div class="value">12.07</div><div class="change down">▼ 1.19%</div><div class="chart"></div></div>
+      <div class="card market"><div class="label">凌晨跑酷波动率</div><div class="value" id="vol">92.4</div><div class="change up" id="mood">极度活跃</div><div class="chart"></div></div>
+    </div></section>
+    <section id="notice"><div class="section-title"><h3>监管公告</h3><span>严肃、规范、但有点猫病</span></div><div class="card" id="newsBox">
+      <div class="notice"><span class="tag">风险提示</span><h4>关于部分猫咪凌晨三点集中跑酷事项的监管关注函</h4><p>近期，本所监测到多只猫咪在夜间无合理理由高速穿越客厅，造成市场情绪短期剧烈波动，请投资者充分评估被踩醒风险。</p></div>
+      <div class="notice"><span class="tag">停牌公告</span><h4>关于“沙发制造集团”因持续被抓停牌核查的公告</h4><p>因公司核心资产出现不明爪痕，且未能及时披露猫爪关联交易，本所决定自即日起实施临时停牌。</p></div>
+      <div class="notice"><span class="tag">纪律处分</span><h4>关于对提前获悉开罐头信息相关主体采取自律监管措施的决定</h4><p>经查，相关猫咪在罐头开启前已在厨房门口聚集，涉嫌利用听觉优势获取内幕信息。</p></div>
+    </div></section>
+    <section id="listed"><div class="section-title"><h3>上市猫企</h3><span>精选层 · 喵创板</span></div><div class="companies">
+      <div class="card company"><div class="symbol">MEOW</div><h4>喵软科技</h4><p>主营自动踩键盘、会议中断与文档随机加密服务。</p><div class="metric"><span>P/Fish</span><b>18.2x</b></div></div>
+      <div class="card company"><div class="symbol">TUNA</div><h4>金枪鱼银行</h4><p>面向高净值猫群提供罐头托管与冻干理财。</p><div class="metric"><span>Nap Ratio</span><b>76%</b></div></div>
+      <div class="card company"><div class="symbol">PAWS</div><h4>爪爪控股</h4><p>全球领先的沙发压力测试与纸箱资产运营商。</p><div class="metric"><span>ROE</span><b>Return on Eating</b></div></div>
+    </div></section>
+    <section id="ipo"><div class="section-title"><h3>猫咪 IPO 审核委员会</h3><span>今日上会项目</span></div><div class="card ipo"><h3>“张小咪股份有限公司”首次公开发行猫条并上市申请</h3><p style="color:var(--muted);line-height:1.7">审核重点包括：情绪表现是否稳定、日常撒娇业务是否可持续、沙发破坏或有负债是否充分披露。</p><div class="criteria"><div class="pill">每日跑酷次数：9</div><div class="pill">罐头储备透明度：高</div><div class="pill">撒娇转化率：98%</div><div class="pill">键盘占用率：62%</div><div class="pill">独立董事：橘猫</div></div><div class="stamp">有条件通过</div></div></section>
+  </main>
+  <footer>© 2026 北喵所 Cat Exchange｜本网站仅供铲屎官娱乐，不构成任何小鱼干投资建议。</footer>
+  <script>
+    const notices=[
+      ['临时公告','关于猫条ETF申购过热及舔碗行为异常增长的提示'],['监管问询','请说明贵猫连续三日霸占纸箱的商业合理性'],['交易提示','受窗外小鸟板块异动影响，尾巴指数快速拉升'],['纪律处分','对多次无故打翻水杯的信息披露义务人予以公开谴责']
+    ];
+    function randomNews(){const n=notices[Math.floor(Math.random()*notices.length)];const box=document.getElementById('newsBox');box.insertAdjacentHTML('afterbegin',`<div class="notice"><span class="tag">${n[0]}</span><h4>${n[1]}</h4><p>本所提醒广大投资者，猫咪市场存在较高不确定性，投资前请确认零食储备充足，并妥善保管桌面杯子。</p></div>`)}
+    function toggleMood(){const face=document.getElementById('catFace'),vol=document.getElementById('vol'),mood=document.getElementById('mood');const sleepy=face.textContent==='😼';face.textContent=sleepy?'😴':'😼';vol.textContent=sleepy?'18.6':'92.4';mood.textContent=sleepy?'午睡低波':'极度活跃'}
+  </script>
+</body>
+</html>
